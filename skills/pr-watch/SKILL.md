@@ -2,6 +2,9 @@
 name: pr-watch
 description: "One round of watching a pull request: report failing unit/E2E checks with their cause, list open comments with a proposed fix, and merge once everything is green and resolved. Made to run under /loop (e.g. /loop 10m /pr-watch:pr-watch). It can merge, so use it only when the user types it or asks for it by name."
 argument-hint: "[PR number or URL] [extra instructions for this PR]"
+effort: medium
+allowed-tools: Bash(bash ${CLAUDE_SKILL_DIR}/scripts/pr-state.sh *) Bash(gh run view *) Bash(gh pr diff *)
+disallowed-tools: AskUserQuestion
 ---
 # PR watch: one round
 
