@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "pr-watch",
+  "description": "Pull request watching plugin for Claude Code",
+  "owner": {
+    "name": "pr-watch"
+  },
+  "plugins": [
+    {
+      "name": "pr-watch",
+      "description": "Watch a pull request under /loop: investigate failing checks, propose fixes for open comments, and merge once it is green and resolved.",
+      "source": "./"
+    }
+  ]
+}

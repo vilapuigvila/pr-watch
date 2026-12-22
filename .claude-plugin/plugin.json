@@ -1,0 +1,16 @@
+{
+  "name": "pr-watch",
+  "description": "Watch a pull request under /loop: report failing unit/E2E checks with their cause, list open comments with a proposed fix, and merge once everything is green and resolved.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Pskmoons Alfy & Sons LTD"
+  },
+  "license": "MIT",
+  "keywords": [
+    "pull-request",
+    "code-review",
+    "ci",
+    "merge",
+    "loop"
+  ]
+}
