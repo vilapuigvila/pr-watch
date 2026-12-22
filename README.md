@@ -28,8 +28,12 @@ To try it without merging:
 | Everything is green and resolved | Merges |
 | The PR is merged or closed | Ends the loop |
 
-Fixes are numbered, so you can answer "apply 1 and 3". It doesn't edit code, push, reply or resolve
-threads until you say so. When you tell it to reply to a review comment, it posts the reply and then
+Fixes are numbered, so you can answer "apply 1 and 3". It then applies them, runs the unit tests and
+E2E or Maestro flows that cover the change, and commits and pushes **only if they all pass**. If
+anything fails, it keeps the edits, pushes nothing and reports why. To review first, say "apply 1, don't
+push".
+
+It doesn't edit code, push, reply or resolve threads until you say so. When you tell it to reply to a review comment, it posts the reply and then
 marks that thread as resolved.
 
 ## When it merges
