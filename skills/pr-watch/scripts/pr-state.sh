@@ -14,7 +14,7 @@ query($owner: String!, $repo: String!, $number: Int!) {
       url title state isDraft mergeable mergeStateStatus reviewDecision headRefOid
       reviewThreads(first: 100) {
         pageInfo { hasNextPage }
-        nodes { isResolved isOutdated path line
+        nodes { id isResolved isOutdated path line
           comments(first: 20) { nodes { author { login } body url createdAt } } }
       }
       reviews(last: 50) { nodes { author { login } state body url submittedAt } }
@@ -47,7 +47,7 @@ def note: {author: .author.login, body, url, at: (.submittedAt // .createdAt)};
 | $c.statusCheckRollup as $roll
 | [$roll.contexts.nodes[]? | {name: (.name // .context), result: result, url: (.detailsUrl // .targetUrl)}] as $checks
 | [$p.reviewThreads.nodes[] | select(.isResolved | not)
-    | {path, line, outdated: .isOutdated, comments: [.comments.nodes[] | note]}] as $open
+    | {id, path, line, outdated: .isOutdated, comments: [.comments.nodes[] | note]}] as $open
 | {
     url: $p.url, title: $p.title, state: $p.state, head: $p.headRefOid,
     head_committed_at: $c.committedDate,

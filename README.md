@@ -29,7 +29,8 @@ To try it without merging:
 | The PR is merged or closed | Ends the loop |
 
 Fixes are numbered, so you can answer "apply 1 and 3". It doesn't edit code, push, reply or resolve
-threads until you say so.
+threads until you say so. When you tell it to reply to a review comment, it posts the reply and then
+marks that thread as resolved.
 
 ## When it merges
 
